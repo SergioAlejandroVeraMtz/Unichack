@@ -1,18 +1,37 @@
-# MathPath – Tutor adaptativo de matemáticas
+# MathPath (aplicación)
 
-Álgebra y geometría analítica para estudiantes de 15+: diagnóstico exprés, tutor paso a paso con gráfica Desmos en vivo, práctica con Streak de Errores, examen sin ayudas y calendario de repaso (.ics).
+Aplicación web del tutor adaptativo de matemáticas. Para la descripción general del proyecto, consulta el [README del repositorio](../README.md).
 
-## Arranque
+## Requisitos
+
+- Node.js 18 o superior
+- npm
+
+## Instalación
+
 ```bash
+cp .env.example .env.local
 npm install
-cp .env.example .env.local   # pon tu OPENAI_API_KEY
-npm run dev                  # http://localhost:3000
+npm run dev
 ```
-Sin `OPENAI_API_KEY` funcionan los 3 ejemplos del Tutor, el Diagnóstico y el Calendario; las funciones de IA muestran un error claro.
 
-## Supabase (opcional)
-Ejecuta `supabase/schema.sql` en el SQL Editor y define `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Sin ellas todo se guarda en `localStorage`.
-Las políticas RLS del esquema son abiertas (MVP sin login); cámbialas antes de producción.
+Después de llenar `.env.local` con tus claves, abre `http://localhost:3000` (o el puerto que indique la terminal).
 
-## Rutas de IA
-`/api/solve` · `/api/breakdown` · `/api/evaluate-attempt` · `/api/generate-exam` · `/api/grade-exam`
+## Scripts
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Compilación de producción |
+| `npm run start` | Ejecuta la compilación de producción |
+| `npm run lint` | Revisión de código con ESLint |
+
+## Variables de entorno
+
+Las variables se definen en `.env.local` a partir de `.env.example`. Nunca las incluyas en el repositorio.
+
+## Notas para el desarrollo
+
+- Las rutas de API viven en `app/api/`.
+- La lógica de inteligencia artificial está en `lib/ai/`.
+- El esquema de la base de datos está en `supabase/schema.sql`.
